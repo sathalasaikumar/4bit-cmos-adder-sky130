@@ -1,0 +1,38 @@
+* 4-bit ripple-carry adder from four CMOS full adders + transient testbench
+* Vectors (A, B, Cin), 20 ns each: [(1, 3, 0), (5, 6, 1), (15, 15, 0), (0, 0, 0), (15, 15, 1), (9, 7, 0)]
+.include full_adder_cmos.spice
+
+.subckt adder4_cmos a0 a1 a2 a3 b0 b1 b2 b3 cin s0 s1 s2 s3 cout vdd gnd
+Xfa0 a0 b0 cin s0 c1 vdd gnd fa_cmos
+Xfa1 a1 b1 c1  s1 c2 vdd gnd fa_cmos
+Xfa2 a2 b2 c2  s2 c3 vdd gnd fa_cmos
+Xfa3 a3 b3 c3  s3 cout vdd gnd fa_cmos
+.ends adder4_cmos
+
+Vdd vdd 0 1.8
+VA0 a0 0 PWL(0 1.8 6e-08 1.8 6.01e-08 0 8e-08 0 8.01e-08 1.8)
+VA1 a1 0 PWL(0 0 4e-08 0 4.01e-08 1.8 6e-08 1.8 6.01e-08 0 8e-08 0 8.01e-08 1.8 1e-07 1.8 1.001e-07 0)
+VA2 a2 0 PWL(0 0 2e-08 0 2.01e-08 1.8 6e-08 1.8 6.01e-08 0 8e-08 0 8.01e-08 1.8 1e-07 1.8 1.001e-07 0)
+VA3 a3 0 PWL(0 0 4e-08 0 4.01e-08 1.8 6e-08 1.8 6.01e-08 0 8e-08 0 8.01e-08 1.8)
+VB0 b0 0 PWL(0 1.8 2e-08 1.8 2.01e-08 0 4e-08 0 4.01e-08 1.8 6e-08 1.8 6.01e-08 0 8e-08 0 8.01e-08 1.8)
+VB1 b1 0 PWL(0 1.8 6e-08 1.8 6.01e-08 0 8e-08 0 8.01e-08 1.8)
+VB2 b2 0 PWL(0 0 2e-08 0 2.01e-08 1.8 6e-08 1.8 6.01e-08 0 8e-08 0 8.01e-08 1.8)
+VB3 b3 0 PWL(0 0 4e-08 0 4.01e-08 1.8 6e-08 1.8 6.01e-08 0 8e-08 0 8.01e-08 1.8 1e-07 1.8 1.001e-07 0)
+VCIN cin 0 PWL(0 0 2e-08 0 2.01e-08 1.8 4e-08 1.8 4.01e-08 0 8e-08 0 8.01e-08 1.8 1e-07 1.8 1.001e-07 0)
+
+Xadd a0 a1 a2 a3 b0 b1 b2 b3 cin s0 s1 s2 s3 cout vdd 0 adder4_cmos
+Cl0 s0 0 10f
+Cl1 s1 0 10f
+Cl2 s2 0 10f
+Cl3 s3 0 10f
+Clc cout 0 10f
+
+.tran 20p 1.2e-07
+
+.control
+run
+plot v(a0) v(a1) v(a2) v(a3) v(cin)
+plot v(b0) v(b1) v(b2) v(b3)
+plot v(s0) v(s1) v(s2) v(s3) v(cout)
+.endc
+.end

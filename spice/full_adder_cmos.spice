@@ -1,0 +1,42 @@
+* 1-bit static CMOS mirror full adder (28 transistors), SkyWater Sky130
+* Hand-written starter netlist. Check it against your own Xschem schematic.
+* Set the .lib path below to your open_pdks install (default shown).
+.lib /usr/local/share/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+.subckt fa_cmos a b cin sum cout vdd gnd
+* ---- Carry stage: cn = NOT(majority(a,b,cin)) ----
+* pull-down
+XMN1 cn a n1 0 sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+XMN2 n1 b gnd 0 sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+XMN3 cn cin n2 0 sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+XMN4 n2 a gnd 0 sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+XMN5 n2 b gnd 0 sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+* pull-up
+XMP6 p1 a vdd vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+XMP7 cn b p1 vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+XMP8 p2 cin vdd vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+XMP9 cn a p2 vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+XMP10 cn b p2 vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+* ---- Sum stage: sn = NOT(sum) ----
+* pull-down
+XMN11 sn a n3 0 sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+XMN12 n3 b n4 0 sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+XMN13 n4 cin gnd 0 sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+XMN14 sn cn n5 0 sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+XMN15 n5 a gnd 0 sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+XMN16 n5 b gnd 0 sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+XMN17 n5 cin gnd 0 sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+* pull-up
+XMP18 q1 a vdd vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+XMP19 q2 b q1 vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+XMP20 sn cin q2 vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+XMP21 q3 cn vdd vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+XMP22 sn a q3 vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+XMP23 sn b q3 vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+XMP24 sn cin q3 vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+* ---- Output inverters ----
+XMN25 cout cn gnd 0 sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+XMP26 cout cn vdd vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+XMN27 sum sn gnd 0 sky130_fd_pr__nfet_01v8 w=1.0 l=0.15
+XMP28 sum sn vdd vdd sky130_fd_pr__pfet_01v8 w=2.0 l=0.15
+.ends fa_cmos
