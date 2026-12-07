@@ -1,5 +1,9 @@
 # 4-bit Adder using CMOS Logic (Sky130)
 
+![Adder waveform](waveform.png)
+
+Live demo: Not applicable (simulation project)
+
 Design of a 4-bit ripple-carry adder built from 1-bit CMOS full adders, covering the RTL model, transistor-level SPICE simulation, and the open-source analog/layout flow (Xschem, Ngspice, Magic, Netgen) on the SkyWater Sky130 PDK.
 
 ## Project status
