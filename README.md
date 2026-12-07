@@ -1,5 +1,7 @@
 # 4-bit Adder using CMOS Logic (Sky130)
 
+![simulate](https://github.com/sathalasaikumar/4bit-cmos-adder-sky130/actions/workflows/sim.yml/badge.svg)
+
 ![Adder waveform](waveform.png)
 
 Live demo: Not applicable (simulation project)
