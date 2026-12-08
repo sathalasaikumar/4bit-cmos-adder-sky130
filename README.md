@@ -8,16 +8,14 @@ Live demo: Not applicable (simulation project)
 
 ## Architecture
 
-![4-bit ripple-carry adder architecture](docs/architecture.png)
+![4-bit ripple-carry adder architecture](architecture.png)
 
 ## Full adder cell
 
-![CMOS full adder structure](docs/full_adder_cell_structure.png)
-
+![CMOS full adder structure](full_adder_cell_structure.png)
 ## Floorplan (concept)
 
-![Conceptual floorplan](docs/floorplan_concept.png)
-
+![Conceptual floorplan](floorplan_concept.png)
 Design of a 4-bit ripple-carry adder built from 1-bit CMOS full adders, covering the RTL model, transistor-level SPICE simulation, and the open-source analog/layout flow (Xschem, Ngspice, Magic, Netgen) on the SkyWater Sky130 PDK.
 
 ## Project status
